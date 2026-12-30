@@ -1,0 +1,17 @@
+ARCTIC (CVPR 2023)
+Zicong Fan, Omid Taheri, Dimitrios Tzionas, Muhammed Kocabas, Manuel Kaufmann,
+Michael J. Black, and Otmar Hilliges
+https://arctic.is.tue.mpg.de/
+https://arctic.is.tue.mpg.de/license.html
+
+HO-Cap (NeurIPS 2025)
+Jikai Wang, Qifan Zhang, Yu-Wei Chao, Bowen Wen, Xiaohu Guo, and Yu Xiang
+https://irvlutd.github.io/HOCap/
+https://huggingface.co/datasets/JWRoboticsVision/HO-Cap-Dataset
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Selected images were resized and compressed for the viewer. The CAD view
+uses benchmark object templates with PHOIR's estimated poses.
+
+The viewer uses Three.js, DM Sans, and Manrope. Their licenses are in
+three-LICENSE.txt, dm-sans-LICENSE.txt, and manrope-LICENSE.txt.

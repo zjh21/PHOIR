@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 940">
+  <defs>
+    <linearGradient id="glass" x1=".3" y1=".01" x2=".7" y2=".95"><stop stop-color="#f6fcff" stop-opacity=".2"/><stop offset=".47" stop-color="#97daf3" stop-opacity=".3"/><stop offset=".51" stop-color="#effdff" stop-opacity=".33"/><stop offset="1" stop-color="#b7eaff" stop-opacity=".24"/></linearGradient>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#e6fdff" stop-opacity="0"/><stop offset=".37" stop-color="#55c6df" stop-opacity=".48"/><stop offset=".57" stop-color="white" stop-opacity=".8"/><stop offset=".9" stop-color="#6ccae5" stop-opacity="0"/></linearGradient>
+    <path id="edge" d="M-5 0H103L449 470 103 940H-5L341 470Z"/>
+  </defs>
+  <g fill="url(#glass)" stroke="url(#rim)" stroke-width="2" stroke-linejoin="round">
+    <use href="#edge" x="-132" opacity=".84"/><use href="#edge" x="-11"/><use href="#edge" x="110" opacity=".64"/>
+  </g>
+</svg>

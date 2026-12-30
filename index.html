@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHOIR — Point-Based Hand-Object Interaction Reconstruction</title>
+  <meta name="description" content="Explore 3D hand-object motion reconstructed from egocentric RGB videos. Compare synchronized ego and world views and explore the SynEgoHOI dataset.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/clips.js"></script>
+  <script defer src="assets/viewer.js"></script>
+</head>
+<body id="overview">
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="code" viewBox="0 0 24 24"><path d="m6.5 6.5-5 5.5 5 5.5m11-11 5 5.5-5 5.5M14.5 3l-5 18"/></symbol>
+  <symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5.5" width="14" height="13" rx="3"/><path d="m16 10 5.5-3v10L16 14"/></symbol>
+  <symbol id="stopwatch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M9.5 1.5h5M12 2v3m6.2 2.7 1.9-2.1M12 14l3.5-4"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5M3 7l9 5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4v16L20 12Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="4"/></symbol>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="M5 5v14l10-7ZM19 5v14"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 10A8.5 8.5 0 1 1 5 17M3 4v6h6"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 18c-3.5-1-6-3-6-5.5C2 9 6.5 6 12 6s10 3 10 6.5c0 3-3 5.5-8 6.2M11 15l-3 3 3 3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8 12 3ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12S5.5 5 12 5s10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<div class="sky" aria-hidden="true"></div>
+<header>
+  <div class="nav wrap">
+    <a class="wordmark" href="#overview" aria-label="PHOIR home"><img src="assets/mark.svg" alt=""><img src="assets/phoir.svg" alt="PHOIR"></a>
+    <nav aria-label="Project sections" id="nav">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+    </nav>
+    <div class="resources">
+      <a class="code-link" href="https://github.com/zjh21/PHOIR" target="_blank" rel="noopener" title="View the PHOIR repository on GitHub"><svg><use href="#code"/></svg> Code (soon) <svg><use href="#upRight"/></svg></a>
+    </div>
+    <button class="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="hero wrap" aria-labelledby="title">
+    <h1 id="title">
+      <img class="project" src="assets/phoir.svg" alt="PHOIR">
+      <span class="title">Point-Based Hand-Object Interaction Reconstruction<br> in World Space from Egocentric Videos</span>
+    </h1>
+    <div class="authors">
+      <span>Jiahe Zhu</span>
+      <span>Boyao Zhou</span>
+      <span>Shunyuan Zheng</span>
+      <span>Yujun Shen</span>
+      <span>Jing Tian</span>
+      <span>Xun Cao</span>
+      <span>Hao Zhu</span>
+    </div>
+
+    <div id="teaser">
+      <div id="viewer" role="region" aria-label="Interactive PHOIR reconstructions">
+        <div class="panes">
+          <div class="ego-pane">
+            <div class="pane-bar">
+              <span class="label"><svg><use href="#camera"/></svg>Ego View</span>
+              <div class="modes" role="group" aria-label="Ego View display">
+                <button data-ego="rgb" aria-pressed="false" title="Original first-person video">Input</button>
+                <button data-ego="overlay" aria-pressed="true" title="Show reconstructed hands and object over the video">Overlay</button>
+              </div>
+            </div>
+            <div class="source">
+              <div class="video-plane">
+                <canvas id="rgb" role="img" aria-label="Egocentric RGB video frame"></canvas>
+                <canvas id="ego" aria-label="Hands and object projected into the fixed input camera"></canvas>
+              </div>
+              <span class="clip-name" id="clip-name"></span>
+            </div>
+          </div>
+          <div class="world-pane">
+            <div class="pane-bar">
+              <span class="label"><svg><use href="#cube"/></svg>World Space HOI</span>
+              <div class="modes" role="group" aria-label="3D representation">
+                <button data-mode="mesh" aria-pressed="true" title="Refined hands and SAM 3D object mesh">Mesh</button>
+                <button data-mode="points" aria-pressed="false" title="Predicted hand landmarks and object points">Points</button>
+                <button data-mode="cad" aria-pressed="false" title="Refined hands and dataset object template">CAD</button>
+              </div>
+            </div>
+            <div class="scene">
+              <canvas id="canvas" aria-label="3D reconstruction with the estimated ego camera in purple. Drag or use the arrow keys to rotate and scroll to zoom." tabindex="0"></canvas>
+              <div class="hint"><svg><use href="#orbit"/></svg>Drag to rotate</div>
+              <div class="camera-controls">
+                <button id="environment" aria-label="Show environment point cloud" title="Show environment point cloud" aria-pressed="true"><svg><use href="#layers"/></svg></button>
+                <button id="reset-view" title="Reset view" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+              </div>
+              <div id="status" role="status">Loading 3D…</div>
+            </div>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="toggle" title="Play" aria-label="Play"><svg><use href="#play"/></svg></button>
+          <button id="prev" title="Previous frame" aria-label="Previous frame"><svg class="reverse"><use href="#forward"/></svg></button>
+          <button id="next" title="Next frame" aria-label="Next frame"><svg><use href="#forward"/></svg></button>
+          <input type="range" min="0" max="1" value="0" step="1" id="seek" aria-label="Frame">
+          <span class="counter"><b id="frame">001</b><span>/</span><span id="total"></span></span>
+          <select id="speed" aria-label="Playback speed" title="Playback speed">
+            <option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option>
+          </select>
+          <button id="fullscreen" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+        </div>
+        <div class="filmstrip">
+          <button id="previous-clip" aria-label="Previous clip"><svg class="reverse"><use href="#right"/></svg></button>
+          <div id="features"></div>
+          <button id="next-clip" aria-label="Next clip"><svg><use href="#right"/></svg></button>
+          <a href="#results" class="all"><svg><use href="#grid"/></svg><span>Show all clips</span></a>
+        </div>
+        <p class="mode-info" id="mode-info" aria-live="polite" hidden></p>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to view interactive reconstructions.</noscript>
+    <p class="intro">PHOIR reconstructs 3D hand-object interactions from a single egocentric RGB video. Ego View overlays the reconstruction on the input video. World Space HOI lets you inspect the motion from any angle.</p>
+  </section>
+
+  <section class="section wrap" id="dataset">
+    <div class="eyebrow">Dataset</div>
+    <h2>SynEgoHOI</h2>
+    <p class="lead">Training a model to handle unfamiliar objects takes a wide range of shapes and motions. SynEgoHOI pairs synthetic first-person videos with depth, masks, camera parameters and 3D hand and object poses.</p>
+    <dl class="stats">
+      <div><dt>3M</dt><dd>RGB-D frames</dd></div>
+      <div><dt>5K</dt><dd>Object shapes</dd></div><div><dt>18K</dt><dd>Object textures</dd></div>
+    </dl>
+    <div class="tabbar" role="group" aria-label="Dataset illustration">
+      <button data-tab="pipeline" aria-pressed="true">Data pipeline</button>
+      <button data-tab="demo" aria-pressed="false"><svg><use href="#play"/></svg>Dataset demo</button>
+    </div>
+    <div id="pipeline">
+      <button class="diagram" data-image="dataset" data-caption="SynEgoHOI data pipeline" aria-label="Enlarge the SynEgoHOI data pipeline">
+        <img src="assets/dataset.jpg" loading="lazy" width="2438" height="1230" alt="ForeHOI and GRAB motions are textured, placed in HM3D scenes and rendered from an egocentric camera.">
+        <svg><use href="#zoom"/></svg>
+      </button>
+      <p class="caption">We add arms and vary the grasp motions in ForeHOI, then combine these sequences with GRAB. We texture the meshes, place each interaction on a support surface in an HM3D scene and render it from a moving head-mounted camera.</p>
+    </div>
+    <div id="demo" hidden>
+      <video controls muted playsinline loop id="montage" preload="none" poster="assets/synegohoi.jpg" aria-label="SynEgoHOI example videos from the supplementary material" src="assets/synegohoi.mp4"></video>
+    </div>
+  </section>
+
+  <section class="section wrap" id="method">
+    <div class="eyebrow">Method</div>
+    <h2>From observed points to 3D motion</h2>
+    <p class="lead">From the points observed in each frame, the PHOIR model predicts hand landmarks and topology-consistent object completions, yielding 6-DoF object poses in closed form. Trained on SynEgoHOI and real data, the model provides an initialization accurate enough for lightweight optimization.</p>
+    <button class="diagram" data-image="method" data-caption="PHOIR model and training losses" aria-label="Enlarge the method diagram">
+      <img src="assets/method.jpg" fetchpriority="low" width="4275" height="2043" alt="VGGT-Ω predicts depth and camera poses. Hand and object tokens feed an HOI transformer that predicts landmarks and ordered object points.">
+      <svg><use href="#zoom"/></svg>
+    </button>
+    <div class="steps">
+      <article><h3>Recover scene geometry</h3><p>VGGT-Ω estimates camera poses and depth. PHOIR lifts pixels inside the hand and object masks into 3D and pairs each point with image features.</p></article>
+      <article><h3>Predict corresponding points</h3><p>The transformer predicts 80 landmarks per hand, their contact and visibility states, and 256 ordered points on the complete object.</p></article>
+      <article><h3>Fit hands and object</h3><p>Kabsch alignment recovers 6-DoF object motion. PHOIR fits MANO hands to the landmarks, then refines the poses to improve alignment and contact.</p></article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="results">
+    <div class="eyebrow">Results</div>
+    <h2>3D reconstructions</h2>
+    <p class="lead">We evaluated PHOIR on ARCTIC and HO-Cap without training on either dataset. We timed inference, MANO fitting and both optimization stages, excluding segmentation and object generation.</p>
+    <div class="filters" role="group" aria-label="Choose video source">
+      <button data-filter="All" aria-pressed="true">All</button>
+      <button data-filter="ARCTIC" aria-pressed="false">ARCTIC</button>
+      <button data-filter="HO-Cap" aria-pressed="false">HO-Cap</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <button class="more" id="more">Show all clips</button>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="#overview" class="wordmark"><img src="assets/phoir.svg" alt="PHOIR"></a>
+    <a class="back" href="#overview">Back to top <svg><use href="#arrow"/></svg></a>
+  </div>
+</footer>
+<dialog id="figure-dialog">
+  <div class="dialog-bar"><span id="figure-title"></span><button class="dismiss" aria-label="Close figure"><svg><use href="#close"/></svg></button></div>
+  <div class="image-scroll"><button id="big-figure" aria-label="Toggle full-resolution figure"><img alt=""></button></div>
+</dialog>
+<dialog id="viewer-dialog" aria-label="Reconstruction viewer">
+  <div class="dialog-bar"><span id="dialog-title"></span><button class="dismiss" aria-label="Close viewer"><svg><use href="#close"/></svg></button></div>
+  <div id="viewer-host"></div>
+</dialog>
+</body>
+</html>
